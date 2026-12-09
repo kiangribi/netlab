@@ -15,10 +15,11 @@ probe:
     You can use 'netlab install containerlab' to install it
     on Debian/Ubuntu.
   doc_url: labs/c9s/
-- cmd: [ bash, '-c', "[[ `containerlab version|awk '/version/ {print $2}'` > '0.82.99' ]] && echo OK" ]
+- cmd: [ bash, '-c', "[[ `containerlab version|awk '/version/ {print $2}'` > '0.83.99' ]] && echo OK" ]
   err: "Containerlab version is too old"
   more: >-
-    Please upgrade to 0.83.0 or later with 'sudo containerlab version upgrade'
+    Please upgrade to containerlab 0.84.0 or later (or a build of its main branch that has
+    the exec --stdin and --tty options) with 'sudo containerlab version upgrade'
   doc_url: labs/c9s/
 - cmd: "containerlab --runtime c9s inspect --all --format json"
   timeout: 10      # An unreachable cluster would delay 'netlab show providers' by 30 seconds

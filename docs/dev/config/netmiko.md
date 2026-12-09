@@ -223,6 +223,7 @@ Linux-based devices (for example, FRR or Linux virtual machines) are configured 
 * Without the **ansible_become_password** node/group variable, the script is executed in a PTY over a separate SSH (remote command execution) channel, prefixed with **sudo -n** (or another string) as specified in the **features.netmiko.config.become** device feature. Like with Ansible, the PTY ensures the SSH channel is closed when the script exits even when the script starts daemons (for example, FRR daemons). The `-n` flag makes **sudo** fail instead of waiting for a password
 * When the **ansible_become_password** node/group variable is set, *netmiko* uses it to get a root shell (the **enable** call) in the interactive SSH session, and _netlab_ executes the script in that session without **sudo** (a string value of the **features.netmiko.config.become** device feature is still prepended to the script name)
 * The script execution time is limited to **features.netmiko.config.timeout** seconds (default: 30)
+* The configuration file sent line by line (the **initial**, **routing**, and other configuration modules) waits up to **features.netmiko.config.timeout** seconds for each reply (default: 30). netmiko's default of 10 seconds is shorter than the pauses of some virtual devices.
 * A non-zero exit code is treated as a configuration error; _netlab_ displays the script output (stdout and stderr) and stops the deployment
 * The script output is displayed in verbose mode or with the `--debug netmiko` CLI option
 

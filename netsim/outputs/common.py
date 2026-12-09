@@ -102,6 +102,9 @@ def adjust_inventory_host(
     if not k in ignore:
       host[k] = v
 
+  if node.get('ssh_host'):                          # A provider reaches the device by another name (c9s Service)
+    host['ansible_host'] = node.ssh_host
+
   provider_inventory_settings(host,defaults)
   return host
 

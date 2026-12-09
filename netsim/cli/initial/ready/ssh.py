@@ -40,7 +40,7 @@ def setup_ssh_ready_parameters(nodeset: list, topology: Box) -> None:
     ssh_args = a_devices.get_node_group_var(n_data,'netlab_ssh_args',defaults)
     if ssh_args:
       ssh_exec += ssh_args.split(' ')
-    ssh_host = n_data.get('mgmt.ipv4',None) or n_data.get('mgmt.ipv6',None)
+    ssh_host = n_data.get('ssh_host',None) or n_data.get('mgmt.ipv4',None) or n_data.get('mgmt.ipv6',None)
     if not ssh_host:
       log.error(
         f'Cannot check the SSH server on node {n_data.name} (device {n_data.device})',

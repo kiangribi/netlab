@@ -27,7 +27,10 @@ def send_config(
   """
   Send configuration commands from the config file to the device. Raises an exception on failure
   """
-  cfg_result = net_connect.send_config_from_file(cfg_file,error_pattern=netmiko_errors)
+  # Per-read timeout for the configuration lines: netmiko's default (10 seconds) is shorter than the pauses
+  # that virtual devices make (a cat8000v paused for up to 17 seconds in a single session)
+  read_timeout = features.get('netmiko.config.timeout',30)
+  cfg_result = net_connect.send_config_from_file(cfg_file,error_pattern=netmiko_errors,read_timeout=read_timeout)
   log.info(f'Sent {cfg_item} configuration to {n_data.name}',module='netmiko')
   if _netmiko.has_commit(net_connect):
     cfg_result += net_connect.commit()

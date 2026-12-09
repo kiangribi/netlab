@@ -91,7 +91,7 @@ def prepare_params(n_data: Box, topology: Box, quiet: bool = False) -> typing.Op
       'ansible_ssh_pass node/group variable is not set' +
       (f' and SSH key file {key_file} does not exist' if key_file else ''))
 
-  netmiko_host = n_data.mgmt.get('ipv4',None) or n_data.mgmt.get('ipv6',None)
+  netmiko_host = n_data.get('ssh_host',None) or n_data.mgmt.get('ipv4',None) or n_data.mgmt.get('ipv6',None)
   if not netmiko_host:                            # Finally, try to add management IP address
     config_err_list.append('Cannot use netmiko with devices that have no management IP addresses')
   else:
